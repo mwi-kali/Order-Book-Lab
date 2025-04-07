@@ -8,8 +8,7 @@ help:
 setup: install
 
 install:
-	uv venv --python 3.12
-	uv pip sync requirements-dev.txt
+	uv sync --locked
 
 hooks:
 	$(BIN)/pre-commit install
@@ -23,7 +22,7 @@ format:
 	$(BIN)/ruff format .
 
 notebooks:
-	cd notebooks && $(BIN)/jupyter nbconvert --to notebook --execute --inplace *.ipynb
+	cd notebooks && $(BIN)/jupyter execute --inplace *.ipynb
 
 run-notebooks:
 	cd notebooks && $(BIN)/jupyter execute *.ipynb
